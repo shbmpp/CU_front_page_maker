@@ -778,7 +778,7 @@ const makeSubjects = ({ major = [], minor = [] }, d) => {
 
 const SUBJECTS = {
   1: makeSubjects({
-    major: ["CACM", "FACM", "BRCM", "EBCM", "DTCM", "ACCM", "MSCM", "CLCM", "ITCM", "AACM", "FMCM", "FSCM"],
+    major: ["CACM", "FACM", "BRCM", "EBCM", "DTCM", "ACCM", "MSCM", "CLCM", "ITCM", "AACM", "FMCM", "FSCM", "ATRM", "ACAM", "MGAM", "BAIM", "FSAM"],
     minor: ["CAGM", "FAGM", "BRGM", "EBGM", "DTGM", "ACGM", "MSGM", "CLGM", "ITGM", "AAGM", "FMGM", "FSGM",
       "MCGM", "MPRM", "MEBS", "MMKC", "MHRM", "MMKT", "MSMT", "MPPM", "ATGM", "ITCM", "MRMS", "MRIM"
     ]
