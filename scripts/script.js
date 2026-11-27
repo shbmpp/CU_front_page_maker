@@ -931,32 +931,52 @@ function getAllowedSubjectSet() {
 }
 
 subjectCodeInput.addEventListener("beforeinput", e => {
-  if (e.inputType === "deleteContentBackward") return;
+  if (e.inputType.startsWith("delete")) return;
   
   const allowed = getAllowedSubjectSet();
+  
   if (!allowed.size) {
     setValidationState(semesterInput, false, null);
     e.preventDefault();
     return;
   }
   
-  const current = subjectCodeInput.value.toUpperCase();
-  const incoming = (e.data || "").toUpperCase().replace(/[^A-Z]/g, "");
-  const next = (current + incoming).slice(0, 4);
+  const input = subjectCodeInput;
+  const current = input.value.toUpperCase();
+  const start = input.selectionStart ?? current.length;
+  const end = input.selectionEnd ?? current.length;
   
-  // prefix match check
-  const ok = [...allowed].some(code => code.startsWith(next));
+  const incoming = (e.data || "").toUpperCase();
+  const nextValue = (
+    current.slice(0, start) +
+    incoming +
+    current.slice(end)
+  ).slice(0, 4);
+  
+  // Allowed subject code-এর কোনো prefix কি proposed value-র সাথে মেলে?
+  const ok = [...allowed].some(code => code.startsWith(nextValue));
+  
   if (!ok) {
-    e.preventDefault(); // 🔥 typing blocked
+    e.preventDefault();
   }
 });
 
 subjectCodeInput.addEventListener("input", () => {
-  let v = subjectCodeInput.value
-    .toUpperCase()
-    .replace(/[^A-Z]/g, "")
-    .slice(0, 4);
-  subjectCodeInput.value = v;
+  const allowed = getAllowedSubjectSet();
+  const input = subjectCodeInput;
+  const value = input.value.toUpperCase().slice(0, 4);
+
+  const validPrefix = [...allowed].some(code => code.startsWith(value));
+
+  if (!validPrefix) {
+    input.value = "";
+    setValidationState(semesterInput, false, null);
+    return;
+  }
+
+  if (input.value !== value) {
+    input.value = value;
+  }
 });
 
 const validateSubject = debounce(() => {
