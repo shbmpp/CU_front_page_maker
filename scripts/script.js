@@ -970,7 +970,7 @@ subjectCodeInput.addEventListener("input", () => {
 
   if (!validPrefix) {
     input.value = "";
-    setValidationState(semesterInput, false, null);
+    //setValidationState(semesterInput, false, null);
     return;
   }
 
